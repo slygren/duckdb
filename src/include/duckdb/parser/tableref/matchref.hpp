@@ -19,6 +19,9 @@ public:
 	string alias;
 	vector<unique_ptr<PathPattern>> path_patterns;
 
+	// Each element is one OPTIONAL MATCH clause (a group of path patterns that LEFT JOIN together).
+	vector<vector<unique_ptr<PathPattern>>> optional_match_patterns;
+
 	vector<unique_ptr<ParsedExpression>> column_list;
 
 	unique_ptr<ParsedExpression> where_clause;

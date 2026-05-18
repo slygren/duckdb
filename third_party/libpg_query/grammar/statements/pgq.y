@@ -315,8 +315,20 @@ ColumnsOptional:
     ;
 
 
+OptionalMatchClause:
+		OPTIONAL MATCH PathPatternList		{ $$ = (PGNode*) $3; }
+		;
+
+OptionalMatchList:
+		OptionalMatchClause OptionalMatchList
+			{ $$ = (PGNode*) lcons($1, (PGList*)$2); }
+	|
+		/* EMPTY */
+			{ $$ = NULL; }
+		;
+
 GraphTableStmt:
-		'(' PGQ_IDENT MATCH PathPatternList KeepOptional GraphTableWhereOptional
+		'(' PGQ_IDENT MATCH PathPatternList KeepOptional OptionalMatchList GraphTableWhereOptional
 		ColumnsOptional ')' GraphTableNameOptional
 			{
 				PGMatchClause *n = makeNode(PGMatchClause);
@@ -334,9 +346,10 @@ GraphTableStmt:
 						list = lnext(list);
 					}
 				}
-				n->where_clause = $6;
-				n->columns = $7;
-				n->graph_table = $9;
+				n->optional_paths = (PGList*) $6;
+				n->where_clause = $7;
+				n->columns = $8;
+				n->graph_table = $10;
 				$$ = (PGNode *) n;
 			}
 		;
@@ -732,7 +745,7 @@ LabelExpression:
 		;
 
 LabelExpressionOptional:
-		IsOrColon LabelExpression 	{ $$ = $2; }
+		IsOrColon ComposedLabelExpression 	{ $$ = $2; }
 	|
 		/* EMPTY */					{ $$ = NULL; }
         ;
@@ -1136,6 +1149,21 @@ pgq_expr:		c_expr									{ $$ = $1; }
 					b->booltesttype = IS_NOT_FALSE;
 					b->location = @2;
 					$$ = (PGNode *)b;
+				}
+			/* IS LABELED / IS NOT LABELED (PGQL 2.1 label predicate) */
+			| pgq_expr IS LABELED ColLabel					%prec IS
+				{
+					$$ = (PGNode *) makeFuncCall(
+						SystemFuncName("is_labeled"),
+						list_make2($1, makeStringConst($4, @4)),
+						@2);
+				}
+			| pgq_expr IS NOT LABELED ColLabel				%prec IS
+				{
+					$$ = (PGNode *) makeFuncCall(
+						SystemFuncName("not_labeled"),
+						list_make2($1, makeStringConst($5, @5)),
+						@2);
 				}
 			| pgq_expr IS UNKNOWN							%prec IS
 				{

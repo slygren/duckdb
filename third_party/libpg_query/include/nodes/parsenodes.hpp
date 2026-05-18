@@ -2319,6 +2319,9 @@ typedef struct PGMatchClause { /* main structure of pattern matching */
 
     /* a list of columns of the result table */
     PGList *columns;
+
+    /* optional match clauses: PGList of PGList* of PGPathPattern* */
+    PGList *optional_paths;
 } PGMatchClause;
 
 typedef struct PGPathPattern { /* main structure for matching a path */

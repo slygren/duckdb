@@ -874,6 +874,10 @@ other			.
 					return NOT_EQUALS;
 				}
 
+"|"				{ SET_YYLLOC(); return '|'; }
+"&"				{ SET_YYLLOC(); return '&'; }
+"!"				{ SET_YYLLOC(); return '!'; }
+
 {self}			{
 					SET_YYLLOC();
 					return yytext[0];
@@ -965,7 +969,7 @@ other			.
 						 * that the "self" rule would have.
 						 */
 						if (nchars == 1 &&
-							strchr(",()[].;:+-*/%^<>=?", yytext[0])) {
+							strchr(",()[].;:+-*/%^<>=?|&!", yytext[0])) {
 							return yytext[0];
 						}
 						/*

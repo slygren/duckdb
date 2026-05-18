@@ -3585,6 +3585,10 @@ MathOp:		 '+'									{ $$ = "+"; }
 
 qual_Op:	Op
 					{ $$ = list_make1(makeString($1)); }
+			| '|'
+					{ $$ = list_make1(makeString("|")); }
+			| '&'
+					{ $$ = list_make1(makeString("&")); }
 			| OPERATOR '(' any_operator ')'
 					{ $$ = $3; }
 		;

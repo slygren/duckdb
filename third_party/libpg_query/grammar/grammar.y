@@ -147,7 +147,7 @@
  */
 %nonassoc	UNBOUNDED		/* ideally should have same precedence as IDENT */
 %nonassoc	IDENT GENERATED NULL_P PARTITION RANGE ROWS GROUPS PRECEDING FOLLOWING CUBE ROLLUP ENUM_P
-%left		Op OPERATOR		/* multi-character ops and user-defined operators */
+%left		Op OPERATOR '|' '&' '!'	/* multi-character ops, user-defined operators, and PGQ label operators */
 %left		'+' '-'
 %left		'*' '/' '%' INTEGER_DIVISION
 %left		'^' POWER_OF

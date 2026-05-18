@@ -54,3 +54,5 @@
 %type <list> EdgeTablesClauseOptional
 %type <range> GraphTableNameOptional
 %type <list> ColumnsOptional
+%type <node> OptionalMatchClause
+%type <node> OptionalMatchList
