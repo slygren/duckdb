@@ -34,6 +34,7 @@
 #include "duckdb/planner/expression_binder/index_binder.hpp"
 #include "duckdb/planner/expression_binder/select_binder.hpp"
 #include "duckdb/planner/operator/logical_create.hpp"
+#include "duckdb/parser/parsed_data/create_property_graph_info.hpp"
 #include "duckdb/planner/operator/logical_create_table.hpp"
 #include "duckdb/planner/operator/logical_get.hpp"
 #include "duckdb/planner/operator/logical_projection.hpp"
@@ -470,6 +471,10 @@ BoundStatement Binder::Bind(CreateStatement &stmt) {
 		break;
 	}
 	case CatalogType::VIEW_ENTRY: {
+		// CreatePropertyGraphInfo reuses VIEW_ENTRY — redirect to the DuckPGQ operator extension
+		if (dynamic_cast<CreatePropertyGraphInfo *>(stmt.info.get())) {
+			throw BinderException("CREATE PROPERTY GRAPH statements must be processed by DuckPGQ");
+		}
 		auto &base = stmt.info->Cast<CreateViewInfo>();
 		// bind the schema
 		auto &schema = BindCreateSchema(*stmt.info);

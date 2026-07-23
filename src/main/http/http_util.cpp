@@ -10,9 +10,11 @@
 #include "duckdb/main/database_file_opener.hpp"
 #include "duckdb/main/settings.hpp"
 
+#ifndef __EMSCRIPTEN__
 #ifndef DISABLE_DUCKDB_REMOTE_INSTALL
 #ifndef DUCKDB_DISABLE_EXTENSION_LOAD
 #include "httplib.hpp"
+#endif
 #endif
 #endif
 #ifndef DUCKDB_NO_THREADS
@@ -45,6 +47,7 @@ string HTTPHeaders::GetHeaderValue(const string &key) const {
 	return entry->second;
 }
 
+#ifndef __EMSCRIPTEN__
 unique_ptr<HTTPResponse> TransformResponse(duckdb_httplib::Result &res) {
 	auto status_code = HTTPUtil::ToStatusCode(res ? res->status : 0);
 	auto result = make_uniq<HTTPResponse>(status_code);
@@ -60,6 +63,7 @@ unique_ptr<HTTPResponse> TransformResponse(duckdb_httplib::Result &res) {
 	}
 	return result;
 }
+#endif // __EMSCRIPTEN__
 
 HTTPResponse::HTTPResponse(HTTPStatusCode code) : status(code) {
 }
@@ -131,6 +135,7 @@ BaseRequest::BaseRequest(RequestType type, const string &url, const HTTPHeaders 
 	HTTPUtil::DecomposeURL(url, path, proto_host_port);
 }
 
+#ifndef __EMSCRIPTEN__
 class HTTPLibClient : public HTTPClient {
 public:
 	HTTPLibClient(HTTPParams &http_params, const string &proto_host_port) {
@@ -224,6 +229,11 @@ private:
 unique_ptr<HTTPClient> HTTPUtil::InitializeClient(HTTPParams &http_params, const string &proto_host_port) {
 	return make_uniq<HTTPLibClient>(http_params, proto_host_port);
 }
+#else
+unique_ptr<HTTPClient> HTTPUtil::InitializeClient(HTTPParams &http_params, const string &proto_host_port) {
+	throw InternalException("HTTP client not supported in WASM builds");
+}
+#endif // __EMSCRIPTEN__
 
 unique_ptr<HTTPResponse> HTTPUtil::SendRequest(BaseRequest &request, unique_ptr<HTTPClient> &client) {
 	if (!client) {

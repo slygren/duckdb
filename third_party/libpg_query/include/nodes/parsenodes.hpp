@@ -2319,6 +2319,19 @@ typedef struct PGMatchClause { /* main structure of pattern matching */
 
     /* a list of columns of the result table */
     PGList *columns;
+
+    /* optional match clauses: PGList of PGList* of PGPathPattern* */
+    PGList *optional_paths;
+
+    /* ONE ROW PER clause: NULL=none; otherwise list[0]=PGInteger(1=VERTEX/2=EDGE/3=STEP),
+     * list[1..]=PGString varnames */
+    PGList *one_row_per_node;
+
+    /* UNION / UNION ALL branches: PGList* of PGMatchClause*, each with union_all set */
+    PGList *union_clauses;
+
+    /* true = UNION ALL (bag), false = UNION DISTINCT — only meaningful inside union_clauses */
+    bool union_all;
 } PGMatchClause;
 
 typedef struct PGPathPattern { /* main structure for matching a path */
@@ -2330,8 +2343,8 @@ typedef struct PGPathPattern { /* main structure for matching a path */
     /* path restriction */
     PGPathMode mode;
 
-    /* all/shortest spec */
-    bool all, shortest, group;
+    /* all/shortest/cheapest spec */
+    bool all, shortest, cheapest, group;
     int topk;
 } PGPathPattern;
 

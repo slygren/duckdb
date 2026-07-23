@@ -113,464 +113,470 @@
      CHAR_P = 329,
      CHARACTER = 330,
      CHARACTERISTICS = 331,
-     CHECK_P = 332,
-     CHECKPOINT = 333,
-     CLASS = 334,
-     CLOSE = 335,
-     CLUSTER = 336,
-     COALESCE = 337,
-     COLLATE = 338,
-     COLLATION = 339,
-     COLUMN = 340,
-     COLUMNS = 341,
-     COMMENT = 342,
-     COMMENTS = 343,
-     COMMIT = 344,
-     COMMITTED = 345,
-     COMPRESSION = 346,
-     CONCURRENTLY = 347,
-     CONFIGURATION = 348,
-     CONFLICT = 349,
-     CONNECTION = 350,
-     CONSTRAINT = 351,
-     CONSTRAINTS = 352,
-     CONTENT_P = 353,
-     CONTINUE_P = 354,
-     CONVERSION_P = 355,
-     COPY = 356,
-     COST = 357,
-     CREATE_P = 358,
-     CROSS = 359,
-     CSV = 360,
-     CUBE = 361,
-     CURRENT_P = 362,
-     CURSOR = 363,
-     CYCLE = 364,
-     DATA_P = 365,
-     DATABASE = 366,
-     DAY_P = 367,
-     DAYS_P = 368,
-     DEALLOCATE = 369,
-     DEC = 370,
-     DECADE_P = 371,
-     DECADES_P = 372,
-     DECIMAL_P = 373,
-     DECLARE = 374,
-     DEFAULT = 375,
-     DEFAULTS = 376,
-     DEFERRABLE = 377,
-     DEFERRED = 378,
-     DEFINER = 379,
-     DELETE_P = 380,
-     DELIMITER = 381,
-     DELIMITERS = 382,
-     DEPENDS = 383,
-     DESC_P = 384,
-     DESCRIBE = 385,
-     DESTINATION = 386,
-     DETACH = 387,
-     DICTIONARY = 388,
-     DISABLE_P = 389,
-     DISCARD = 390,
-     DISTINCT = 391,
-     DO = 392,
-     DOCUMENT_P = 393,
-     DOMAIN_P = 394,
-     DOUBLE_P = 395,
-     DROP = 396,
-     EACH = 397,
-     EDGE = 398,
-     ELEMENT_ID = 399,
-     ELSE = 400,
-     ENABLE_P = 401,
-     ENCODING = 402,
-     ENCRYPTED = 403,
-     END_P = 404,
-     ENUM_P = 405,
-     ERROR_P = 406,
-     ESCAPE = 407,
-     EVENT = 408,
-     EXCEPT = 409,
-     EXCLUDE = 410,
-     EXCLUDING = 411,
-     EXCLUSIVE = 412,
-     EXECUTE = 413,
-     EXISTS = 414,
-     EXPLAIN = 415,
-     EXPORT_P = 416,
-     EXPORT_STATE = 417,
-     EXTENSION = 418,
-     EXTENSIONS = 419,
-     EXTERNAL = 420,
-     EXTRACT = 421,
-     FALSE_P = 422,
-     FAMILY = 423,
-     FETCH = 424,
-     FILTER = 425,
-     FIRST_P = 426,
-     FLOAT_P = 427,
-     FOLLOWING = 428,
-     FOR = 429,
-     FORCE = 430,
-     FOREIGN = 431,
-     FORWARD = 432,
-     FREEZE = 433,
-     FROM = 434,
-     FULL = 435,
-     FUNCTION = 436,
-     FUNCTIONS = 437,
-     GENERATED = 438,
-     GLOB = 439,
-     GLOBAL = 440,
-     GRANT = 441,
-     GRANTED = 442,
-     GRAPH = 443,
-     GRAPH_TABLE = 444,
-     GROUP_P = 445,
-     GROUPING = 446,
-     GROUPING_ID = 447,
-     GROUPS = 448,
-     HANDLER = 449,
-     HAVING = 450,
-     HEADER_P = 451,
-     HOLD = 452,
-     HOUR_P = 453,
-     HOURS_P = 454,
-     IDENTITY_P = 455,
-     IF_P = 456,
-     IGNORE_P = 457,
-     ILIKE = 458,
-     IMMEDIATE = 459,
-     IMMUTABLE = 460,
-     IMPLICIT_P = 461,
-     IMPORT_P = 462,
-     IN_P = 463,
-     INCLUDE_P = 464,
-     INCLUDING = 465,
-     INCREMENT = 466,
-     INDEX = 467,
-     INDEXES = 468,
-     INHERIT = 469,
-     INHERITS = 470,
-     INITIALLY = 471,
-     INLINE_P = 472,
-     INNER_P = 473,
-     INOUT = 474,
-     INPUT_P = 475,
-     INSENSITIVE = 476,
-     INSERT = 477,
-     INSTALL = 478,
-     INSTEAD = 479,
-     INT_P = 480,
-     INTEGER = 481,
-     INTERSECT = 482,
-     INTERVAL = 483,
-     INTO = 484,
-     INVOKER = 485,
-     IS = 486,
-     ISNULL = 487,
-     ISOLATION = 488,
-     JOIN = 489,
-     JSON = 490,
-     KEEP = 491,
-     KEY = 492,
-     LABEL = 493,
-     LAMBDA = 494,
-     LANGUAGE = 495,
-     LARGE_P = 496,
-     LAST_P = 497,
-     LATERAL_P = 498,
-     LEADING = 499,
-     LEAKPROOF = 500,
-     LEFT = 501,
-     LEVEL = 502,
-     LIKE = 503,
-     LIMIT = 504,
-     LISTEN = 505,
-     LOAD = 506,
-     LOCAL = 507,
-     LOCATION = 508,
-     LOCK_P = 509,
-     LOCKED = 510,
-     LOGGED = 511,
-     MACRO = 512,
-     MAP = 513,
-     MAPPING = 514,
-     MATCH = 515,
-     MATCHED = 516,
-     MATERIALIZED = 517,
-     MAXVALUE = 518,
-     MERGE = 519,
-     METHOD = 520,
-     MICROSECOND_P = 521,
-     MICROSECONDS_P = 522,
-     MILLENNIA_P = 523,
-     MILLENNIUM_P = 524,
-     MILLISECOND_P = 525,
-     MILLISECONDS_P = 526,
-     MINUTE_P = 527,
-     MINUTES_P = 528,
-     MINVALUE = 529,
-     MODE = 530,
-     MONTH_P = 531,
-     MONTHS_P = 532,
-     MOVE = 533,
-     NAME_P = 534,
-     NAMES = 535,
-     NATIONAL = 536,
-     NATURAL = 537,
-     NCHAR = 538,
-     NEW = 539,
-     NEXT = 540,
-     NO = 541,
-     NODE = 542,
-     NONE = 543,
-     NOT = 544,
-     NOTHING = 545,
-     NOTIFY = 546,
-     NOTNULL = 547,
-     NOWAIT = 548,
-     NULL_P = 549,
-     NULLIF = 550,
-     NULLS_P = 551,
-     NUMERIC = 552,
-     OBJECT_P = 553,
-     OF = 554,
-     OFF = 555,
-     OFFSET = 556,
-     OIDS = 557,
-     OLD = 558,
-     ON = 559,
-     ONLY = 560,
-     OPERATOR = 561,
-     OPTION = 562,
-     OPTIONS = 563,
-     OR = 564,
-     ORDER = 565,
-     ORDINALITY = 566,
-     OTHERS = 567,
-     OUT_P = 568,
-     OUTER_P = 569,
-     OVER = 570,
-     OVERLAPS = 571,
-     OVERLAY = 572,
-     OVERRIDING = 573,
-     OWNED = 574,
-     OWNER = 575,
-     PARALLEL = 576,
-     PARSER = 577,
-     PARTIAL = 578,
-     PARTITION = 579,
-     PARTITIONED = 580,
-     PASSING = 581,
-     PASSWORD = 582,
-     PATH = 583,
-     PATHS = 584,
-     PERCENT = 585,
-     PERSISTENT = 586,
-     PIVOT = 587,
-     PIVOT_LONGER = 588,
-     PIVOT_WIDER = 589,
-     PLACING = 590,
-     PLANS = 591,
-     POLICY = 592,
-     POSITION = 593,
-     POSITIONAL = 594,
-     PRAGMA_P = 595,
-     PRECEDING = 596,
-     PRECISION = 597,
-     PREPARE = 598,
-     PREPARED = 599,
-     PRESERVE = 600,
-     PRIMARY = 601,
-     PRIOR = 602,
-     PRIVILEGES = 603,
-     PROCEDURAL = 604,
-     PROCEDURE = 605,
-     PROGRAM = 606,
-     PROPERTIES = 607,
-     PROPERTY = 608,
-     PUBLICATION = 609,
-     QUALIFY = 610,
-     QUARTER_P = 611,
-     QUARTERS_P = 612,
-     QUOTE = 613,
-     RANGE = 614,
-     READ_P = 615,
-     REAL = 616,
-     REASSIGN = 617,
-     RECHECK = 618,
-     RECURSIVE = 619,
-     REF = 620,
-     REFERENCES = 621,
-     REFERENCING = 622,
-     REFRESH = 623,
-     REINDEX = 624,
-     RELATIONSHIP = 625,
-     RELATIVE_P = 626,
-     RELEASE = 627,
-     RENAME = 628,
-     REPEATABLE = 629,
-     REPLACE = 630,
-     REPLICA = 631,
-     RESET = 632,
-     RESPECT_P = 633,
-     RESTART = 634,
-     RESTRICT = 635,
-     RETURNING = 636,
-     RETURNS = 637,
-     REVOKE = 638,
-     RIGHT = 639,
-     ROLE = 640,
-     ROLLBACK = 641,
-     ROLLUP = 642,
-     ROW = 643,
-     ROWS = 644,
-     RULE = 645,
-     SAMPLE = 646,
-     SAVEPOINT = 647,
-     SCHEMA = 648,
-     SCHEMAS = 649,
-     SCOPE = 650,
-     SCROLL = 651,
-     SEARCH = 652,
-     SECOND_P = 653,
-     SECONDS_P = 654,
-     SECRET = 655,
-     SECURITY = 656,
-     SELECT = 657,
-     SEMI = 658,
-     SEQUENCE = 659,
-     SEQUENCES = 660,
-     SERIALIZABLE = 661,
-     SERVER = 662,
-     SESSION = 663,
-     SET = 664,
-     SETOF = 665,
-     SETS = 666,
-     SHARE = 667,
-     SHORTEST = 668,
-     SHOW = 669,
-     SIMILAR = 670,
-     SIMPLE = 671,
-     SKIP = 672,
-     SMALLINT = 673,
-     SNAPSHOT = 674,
-     SOME = 675,
-     SORTED = 676,
-     SOURCE = 677,
-     SQL_P = 678,
-     STABLE = 679,
-     STANDALONE_P = 680,
-     START = 681,
-     STATEMENT = 682,
-     STATISTICS = 683,
-     STDIN = 684,
-     STDOUT = 685,
-     STORAGE = 686,
-     STORED = 687,
-     STRICT_P = 688,
-     STRIP_P = 689,
-     STRUCT = 690,
-     SUBSCRIPTION = 691,
-     SUBSTRING = 692,
-     SUMMARIZE = 693,
-     SYMMETRIC = 694,
-     SYSID = 695,
-     SYSTEM_P = 696,
-     TABLE = 697,
-     TABLES = 698,
-     TABLESAMPLE = 699,
-     TABLESPACE = 700,
-     TARGET_P = 701,
-     TEMP = 702,
-     TEMPLATE = 703,
-     TEMPORARY = 704,
-     TEXT_P = 705,
-     THEN = 706,
-     TIES = 707,
-     TIME = 708,
-     TIMESTAMP = 709,
-     TO = 710,
-     TRAIL = 711,
-     TRAILING = 712,
-     TRANSACTION = 713,
-     TRANSFORM = 714,
-     TREAT = 715,
-     TRIGGER = 716,
-     TRIM = 717,
-     TRUE_P = 718,
-     TRUNCATE = 719,
-     TRUSTED = 720,
-     TRY_CAST = 721,
-     TYPE_P = 722,
-     TYPES_P = 723,
-     UNBOUNDED = 724,
-     UNCOMMITTED = 725,
-     UNENCRYPTED = 726,
-     UNION = 727,
-     UNIQUE = 728,
-     UNKNOWN = 729,
-     UNLISTEN = 730,
-     UNLOGGED = 731,
-     UNPACK = 732,
-     UNPIVOT = 733,
-     UNTIL = 734,
-     UPDATE = 735,
-     USE_P = 736,
-     USER = 737,
-     USING = 738,
-     VACUUM = 739,
-     VALID = 740,
-     VALIDATE = 741,
-     VALIDATOR = 742,
-     VALUE_P = 743,
-     VALUES = 744,
-     VARCHAR = 745,
-     VARIABLE_P = 746,
-     VARIADIC = 747,
-     VARYING = 748,
-     VERBOSE = 749,
-     VERSION_P = 750,
-     VERTEX = 751,
-     VIEW = 752,
-     VIEWS = 753,
-     VIRTUAL = 754,
-     VOLATILE = 755,
-     WALK = 756,
-     WEEK_P = 757,
-     WEEKS_P = 758,
-     WHEN = 759,
-     WHERE = 760,
-     WHITESPACE_P = 761,
-     WINDOW = 762,
-     WITH = 763,
-     WITHIN = 764,
-     WITHOUT = 765,
-     WORK = 766,
-     WRAPPER = 767,
-     WRITE_P = 768,
-     XML_P = 769,
-     XMLATTRIBUTES = 770,
-     XMLCONCAT = 771,
-     XMLELEMENT = 772,
-     XMLEXISTS = 773,
-     XMLFOREST = 774,
-     XMLNAMESPACES = 775,
-     XMLPARSE = 776,
-     XMLPI = 777,
-     XMLROOT = 778,
-     XMLSERIALIZE = 779,
-     XMLTABLE = 780,
-     YEAR_P = 781,
-     YEARS_P = 782,
-     YES_P = 783,
-     ZONE = 784,
-     NOT_LA = 785,
-     NULLS_LA = 786,
-     WITH_LA = 787,
-     POSTFIXOP = 788,
-     UMINUS = 789
+     CHEAPEST = 332,
+     CHECK_P = 333,
+     CHECKPOINT = 334,
+     CLASS = 335,
+     CLOSE = 336,
+     CLUSTER = 337,
+     COALESCE = 338,
+     COLLATE = 339,
+     COLLATION = 340,
+     COLUMN = 341,
+     COLUMNS = 342,
+     COMMENT = 343,
+     COMMENTS = 344,
+     COMMIT = 345,
+     COMMITTED = 346,
+     COMPRESSION = 347,
+     CONCURRENTLY = 348,
+     CONFIGURATION = 349,
+     CONFLICT = 350,
+     CONNECTION = 351,
+     CONSTRAINT = 352,
+     CONSTRAINTS = 353,
+     CONTENT_P = 354,
+     CONTINUE_P = 355,
+     CONVERSION_P = 356,
+     COPY = 357,
+     COST = 358,
+     CREATE_P = 359,
+     CROSS = 360,
+     CSV = 361,
+     CUBE = 362,
+     CURRENT_P = 363,
+     CURSOR = 364,
+     CYCLE = 365,
+     DATA_P = 366,
+     DATABASE = 367,
+     DAY_P = 368,
+     DAYS_P = 369,
+     DEALLOCATE = 370,
+     DEC = 371,
+     DECADE_P = 372,
+     DECADES_P = 373,
+     DECIMAL_P = 374,
+     DECLARE = 375,
+     DEFAULT = 376,
+     DEFAULTS = 377,
+     DEFERRABLE = 378,
+     DEFERRED = 379,
+     DEFINER = 380,
+     DELETE_P = 381,
+     DELIMITER = 382,
+     DELIMITERS = 383,
+     DEPENDS = 384,
+     DESC_P = 385,
+     DESCRIBE = 386,
+     DESTINATION = 387,
+     DETACH = 388,
+     DICTIONARY = 389,
+     DISABLE_P = 390,
+     DISCARD = 391,
+     DISTINCT = 392,
+     DO = 393,
+     DOCUMENT_P = 394,
+     DOMAIN_P = 395,
+     DOUBLE_P = 396,
+     DROP = 397,
+     EACH = 398,
+     EDGE = 399,
+     ELEMENT_ID = 400,
+     ELSE = 401,
+     ENABLE_P = 402,
+     ENCODING = 403,
+     ENCRYPTED = 404,
+     END_P = 405,
+     ENUM_P = 406,
+     ERROR_P = 407,
+     ESCAPE = 408,
+     EVENT = 409,
+     EXCEPT = 410,
+     EXCLUDE = 411,
+     EXCLUDING = 412,
+     EXCLUSIVE = 413,
+     EXECUTE = 414,
+     EXISTS = 415,
+     EXPLAIN = 416,
+     EXPORT_P = 417,
+     EXPORT_STATE = 418,
+     EXTENSION = 419,
+     EXTENSIONS = 420,
+     EXTERNAL = 421,
+     EXTRACT = 422,
+     FALSE_P = 423,
+     FAMILY = 424,
+     FETCH = 425,
+     FILTER = 426,
+     FIRST_P = 427,
+     FLOAT_P = 428,
+     FOLLOWING = 429,
+     FOR = 430,
+     FORCE = 431,
+     FOREIGN = 432,
+     FORWARD = 433,
+     FREEZE = 434,
+     FROM = 435,
+     FULL = 436,
+     FUNCTION = 437,
+     FUNCTIONS = 438,
+     GENERATED = 439,
+     GLOB = 440,
+     GLOBAL = 441,
+     GRANT = 442,
+     GRANTED = 443,
+     GRAPH = 444,
+     GRAPH_TABLE = 445,
+     GROUP_P = 446,
+     GROUPING = 447,
+     GROUPING_ID = 448,
+     GROUPS = 449,
+     HANDLER = 450,
+     HAVING = 451,
+     HEADER_P = 452,
+     HOLD = 453,
+     HOUR_P = 454,
+     HOURS_P = 455,
+     IDENTITY_P = 456,
+     IF_P = 457,
+     IGNORE_P = 458,
+     ILIKE = 459,
+     IMMEDIATE = 460,
+     IMMUTABLE = 461,
+     IMPLICIT_P = 462,
+     IMPORT_P = 463,
+     IN_P = 464,
+     INCLUDE_P = 465,
+     INCLUDING = 466,
+     INCREMENT = 467,
+     INDEX = 468,
+     INDEXES = 469,
+     INHERIT = 470,
+     INHERITS = 471,
+     INITIALLY = 472,
+     INLINE_P = 473,
+     INNER_P = 474,
+     INOUT = 475,
+     INPUT_P = 476,
+     INSENSITIVE = 477,
+     INSERT = 478,
+     INSTALL = 479,
+     INSTEAD = 480,
+     INT_P = 481,
+     INTEGER = 482,
+     INTERSECT = 483,
+     INTERVAL = 484,
+     INTO = 485,
+     INVOKER = 486,
+     IS = 487,
+     ISNULL = 488,
+     ISOLATION = 489,
+     JOIN = 490,
+     JSON = 491,
+     KEEP = 492,
+     KEY = 493,
+     LABEL = 494,
+     LABELED = 495,
+     LAMBDA = 496,
+     LANGUAGE = 497,
+     LARGE_P = 498,
+     LAST_P = 499,
+     LATERAL_P = 500,
+     LEADING = 501,
+     LEAKPROOF = 502,
+     LEFT = 503,
+     LEVEL = 504,
+     LIKE = 505,
+     LIMIT = 506,
+     LISTEN = 507,
+     LOAD = 508,
+     LOCAL = 509,
+     LOCATION = 510,
+     LOCK_P = 511,
+     LOCKED = 512,
+     LOGGED = 513,
+     MACRO = 514,
+     MAP = 515,
+     MAPPING = 516,
+     MATCH = 517,
+     MATCHED = 518,
+     MATERIALIZED = 519,
+     MAXVALUE = 520,
+     MERGE = 521,
+     METHOD = 522,
+     MICROSECOND_P = 523,
+     MICROSECONDS_P = 524,
+     MILLENNIA_P = 525,
+     MILLENNIUM_P = 526,
+     MILLISECOND_P = 527,
+     MILLISECONDS_P = 528,
+     MINUTE_P = 529,
+     MINUTES_P = 530,
+     MINVALUE = 531,
+     MODE = 532,
+     MONTH_P = 533,
+     MONTHS_P = 534,
+     MOVE = 535,
+     NAME_P = 536,
+     NAMES = 537,
+     NATIONAL = 538,
+     NATURAL = 539,
+     NCHAR = 540,
+     NEW = 541,
+     NEXT = 542,
+     NO = 543,
+     NODE = 544,
+     NONE = 545,
+     NOT = 546,
+     NOTHING = 547,
+     NOTIFY = 548,
+     NOTNULL = 549,
+     NOWAIT = 550,
+     NULL_P = 551,
+     NULLIF = 552,
+     NULLS_P = 553,
+     NUMERIC = 554,
+     OBJECT_P = 555,
+     OF = 556,
+     OFF = 557,
+     OFFSET = 558,
+     OIDS = 559,
+     OLD = 560,
+     ON = 561,
+     ONE = 562,
+     ONLY = 563,
+     OPERATOR = 564,
+     OPTION = 565,
+     OPTIONAL = 566,
+     OPTIONS = 567,
+     OR = 568,
+     ORDER = 569,
+     ORDINALITY = 570,
+     OTHERS = 571,
+     OUT_P = 572,
+     OUTER_P = 573,
+     OVER = 574,
+     OVERLAPS = 575,
+     OVERLAY = 576,
+     OVERRIDING = 577,
+     OWNED = 578,
+     OWNER = 579,
+     PARALLEL = 580,
+     PARSER = 581,
+     PARTIAL = 582,
+     PARTITION = 583,
+     PARTITIONED = 584,
+     PASSING = 585,
+     PASSWORD = 586,
+     PATH = 587,
+     PATHS = 588,
+     PER = 589,
+     PERCENT = 590,
+     PERSISTENT = 591,
+     PIVOT = 592,
+     PIVOT_LONGER = 593,
+     PIVOT_WIDER = 594,
+     PLACING = 595,
+     PLANS = 596,
+     POLICY = 597,
+     POSITION = 598,
+     POSITIONAL = 599,
+     PRAGMA_P = 600,
+     PRECEDING = 601,
+     PRECISION = 602,
+     PREPARE = 603,
+     PREPARED = 604,
+     PRESERVE = 605,
+     PRIMARY = 606,
+     PRIOR = 607,
+     PRIVILEGES = 608,
+     PROCEDURAL = 609,
+     PROCEDURE = 610,
+     PROGRAM = 611,
+     PROPERTIES = 612,
+     PROPERTY = 613,
+     PUBLICATION = 614,
+     QUALIFY = 615,
+     QUARTER_P = 616,
+     QUARTERS_P = 617,
+     QUOTE = 618,
+     RANGE = 619,
+     READ_P = 620,
+     REAL = 621,
+     REASSIGN = 622,
+     RECHECK = 623,
+     RECURSIVE = 624,
+     REF = 625,
+     REFERENCES = 626,
+     REFERENCING = 627,
+     REFRESH = 628,
+     REINDEX = 629,
+     RELATIONSHIP = 630,
+     RELATIVE_P = 631,
+     RELEASE = 632,
+     RENAME = 633,
+     REPEATABLE = 634,
+     REPLACE = 635,
+     REPLICA = 636,
+     RESET = 637,
+     RESPECT_P = 638,
+     RESTART = 639,
+     RESTRICT = 640,
+     RETURNING = 641,
+     RETURNS = 642,
+     REVOKE = 643,
+     RIGHT = 644,
+     ROLE = 645,
+     ROLLBACK = 646,
+     ROLLUP = 647,
+     ROW = 648,
+     ROWS = 649,
+     RULE = 650,
+     SAMPLE = 651,
+     SAVEPOINT = 652,
+     SCHEMA = 653,
+     SCHEMAS = 654,
+     SCOPE = 655,
+     SCROLL = 656,
+     SEARCH = 657,
+     SECOND_P = 658,
+     SECONDS_P = 659,
+     SECRET = 660,
+     SECURITY = 661,
+     SELECT = 662,
+     SEMI = 663,
+     SEQUENCE = 664,
+     SEQUENCES = 665,
+     SERIALIZABLE = 666,
+     SERVER = 667,
+     SESSION = 668,
+     SET = 669,
+     SETOF = 670,
+     SETS = 671,
+     SHARE = 672,
+     SHORTEST = 673,
+     SHOW = 674,
+     SIMILAR = 675,
+     SIMPLE = 676,
+     SKIP = 677,
+     SMALLINT = 678,
+     SNAPSHOT = 679,
+     SOME = 680,
+     SORTED = 681,
+     SOURCE = 682,
+     SQL_P = 683,
+     STABLE = 684,
+     STANDALONE_P = 685,
+     START = 686,
+     STATEMENT = 687,
+     STATISTICS = 688,
+     STDIN = 689,
+     STDOUT = 690,
+     STEP = 691,
+     STORAGE = 692,
+     STORED = 693,
+     STRICT_P = 694,
+     STRIP_P = 695,
+     STRUCT = 696,
+     SUBSCRIPTION = 697,
+     SUBSTRING = 698,
+     SUMMARIZE = 699,
+     SYMMETRIC = 700,
+     SYSID = 701,
+     SYSTEM_P = 702,
+     TABLE = 703,
+     TABLES = 704,
+     TABLESAMPLE = 705,
+     TABLESPACE = 706,
+     TARGET_P = 707,
+     TEMP = 708,
+     TEMPLATE = 709,
+     TEMPORARY = 710,
+     TEXT_P = 711,
+     THEN = 712,
+     TIES = 713,
+     TIME = 714,
+     TIMESTAMP = 715,
+     TO = 716,
+     TRAIL = 717,
+     TRAILING = 718,
+     TRANSACTION = 719,
+     TRANSFORM = 720,
+     TREAT = 721,
+     TRIGGER = 722,
+     TRIM = 723,
+     TRUE_P = 724,
+     TRUNCATE = 725,
+     TRUSTED = 726,
+     TRY_CAST = 727,
+     TYPE_P = 728,
+     TYPES_P = 729,
+     UNBOUNDED = 730,
+     UNCOMMITTED = 731,
+     UNENCRYPTED = 732,
+     UNION = 733,
+     UNIQUE = 734,
+     UNKNOWN = 735,
+     UNLISTEN = 736,
+     UNLOGGED = 737,
+     UNPACK = 738,
+     UNPIVOT = 739,
+     UNTIL = 740,
+     UPDATE = 741,
+     USE_P = 742,
+     USER = 743,
+     USING = 744,
+     VACUUM = 745,
+     VALID = 746,
+     VALIDATE = 747,
+     VALIDATOR = 748,
+     VALUE_P = 749,
+     VALUES = 750,
+     VARCHAR = 751,
+     VARIABLE_P = 752,
+     VARIADIC = 753,
+     VARYING = 754,
+     VERBOSE = 755,
+     VERSION_P = 756,
+     VERTEX = 757,
+     VIEW = 758,
+     VIEWS = 759,
+     VIRTUAL = 760,
+     VOLATILE = 761,
+     WALK = 762,
+     WEEK_P = 763,
+     WEEKS_P = 764,
+     WHEN = 765,
+     WHERE = 766,
+     WHITESPACE_P = 767,
+     WINDOW = 768,
+     WITH = 769,
+     WITHIN = 770,
+     WITHOUT = 771,
+     WORK = 772,
+     WRAPPER = 773,
+     WRITE_P = 774,
+     XML_P = 775,
+     XMLATTRIBUTES = 776,
+     XMLCONCAT = 777,
+     XMLELEMENT = 778,
+     XMLEXISTS = 779,
+     XMLFOREST = 780,
+     XMLNAMESPACES = 781,
+     XMLPARSE = 782,
+     XMLPI = 783,
+     XMLROOT = 784,
+     XMLSERIALIZE = 785,
+     XMLTABLE = 786,
+     YEAR_P = 787,
+     YEARS_P = 788,
+     YES_P = 789,
+     ZONE = 790,
+     NOT_LA = 791,
+     NULLS_LA = 792,
+     WITH_LA = 793,
+     POSTFIXOP = 794,
+     UMINUS = 795
    };
 #endif
 /* Tokens.  */
@@ -648,464 +654,470 @@
 #define CHAR_P 329
 #define CHARACTER 330
 #define CHARACTERISTICS 331
-#define CHECK_P 332
-#define CHECKPOINT 333
-#define CLASS 334
-#define CLOSE 335
-#define CLUSTER 336
-#define COALESCE 337
-#define COLLATE 338
-#define COLLATION 339
-#define COLUMN 340
-#define COLUMNS 341
-#define COMMENT 342
-#define COMMENTS 343
-#define COMMIT 344
-#define COMMITTED 345
-#define COMPRESSION 346
-#define CONCURRENTLY 347
-#define CONFIGURATION 348
-#define CONFLICT 349
-#define CONNECTION 350
-#define CONSTRAINT 351
-#define CONSTRAINTS 352
-#define CONTENT_P 353
-#define CONTINUE_P 354
-#define CONVERSION_P 355
-#define COPY 356
-#define COST 357
-#define CREATE_P 358
-#define CROSS 359
-#define CSV 360
-#define CUBE 361
-#define CURRENT_P 362
-#define CURSOR 363
-#define CYCLE 364
-#define DATA_P 365
-#define DATABASE 366
-#define DAY_P 367
-#define DAYS_P 368
-#define DEALLOCATE 369
-#define DEC 370
-#define DECADE_P 371
-#define DECADES_P 372
-#define DECIMAL_P 373
-#define DECLARE 374
-#define DEFAULT 375
-#define DEFAULTS 376
-#define DEFERRABLE 377
-#define DEFERRED 378
-#define DEFINER 379
-#define DELETE_P 380
-#define DELIMITER 381
-#define DELIMITERS 382
-#define DEPENDS 383
-#define DESC_P 384
-#define DESCRIBE 385
-#define DESTINATION 386
-#define DETACH 387
-#define DICTIONARY 388
-#define DISABLE_P 389
-#define DISCARD 390
-#define DISTINCT 391
-#define DO 392
-#define DOCUMENT_P 393
-#define DOMAIN_P 394
-#define DOUBLE_P 395
-#define DROP 396
-#define EACH 397
-#define EDGE 398
-#define ELEMENT_ID 399
-#define ELSE 400
-#define ENABLE_P 401
-#define ENCODING 402
-#define ENCRYPTED 403
-#define END_P 404
-#define ENUM_P 405
-#define ERROR_P 406
-#define ESCAPE 407
-#define EVENT 408
-#define EXCEPT 409
-#define EXCLUDE 410
-#define EXCLUDING 411
-#define EXCLUSIVE 412
-#define EXECUTE 413
-#define EXISTS 414
-#define EXPLAIN 415
-#define EXPORT_P 416
-#define EXPORT_STATE 417
-#define EXTENSION 418
-#define EXTENSIONS 419
-#define EXTERNAL 420
-#define EXTRACT 421
-#define FALSE_P 422
-#define FAMILY 423
-#define FETCH 424
-#define FILTER 425
-#define FIRST_P 426
-#define FLOAT_P 427
-#define FOLLOWING 428
-#define FOR 429
-#define FORCE 430
-#define FOREIGN 431
-#define FORWARD 432
-#define FREEZE 433
-#define FROM 434
-#define FULL 435
-#define FUNCTION 436
-#define FUNCTIONS 437
-#define GENERATED 438
-#define GLOB 439
-#define GLOBAL 440
-#define GRANT 441
-#define GRANTED 442
-#define GRAPH 443
-#define GRAPH_TABLE 444
-#define GROUP_P 445
-#define GROUPING 446
-#define GROUPING_ID 447
-#define GROUPS 448
-#define HANDLER 449
-#define HAVING 450
-#define HEADER_P 451
-#define HOLD 452
-#define HOUR_P 453
-#define HOURS_P 454
-#define IDENTITY_P 455
-#define IF_P 456
-#define IGNORE_P 457
-#define ILIKE 458
-#define IMMEDIATE 459
-#define IMMUTABLE 460
-#define IMPLICIT_P 461
-#define IMPORT_P 462
-#define IN_P 463
-#define INCLUDE_P 464
-#define INCLUDING 465
-#define INCREMENT 466
-#define INDEX 467
-#define INDEXES 468
-#define INHERIT 469
-#define INHERITS 470
-#define INITIALLY 471
-#define INLINE_P 472
-#define INNER_P 473
-#define INOUT 474
-#define INPUT_P 475
-#define INSENSITIVE 476
-#define INSERT 477
-#define INSTALL 478
-#define INSTEAD 479
-#define INT_P 480
-#define INTEGER 481
-#define INTERSECT 482
-#define INTERVAL 483
-#define INTO 484
-#define INVOKER 485
-#define IS 486
-#define ISNULL 487
-#define ISOLATION 488
-#define JOIN 489
-#define JSON 490
-#define KEEP 491
-#define KEY 492
-#define LABEL 493
-#define LAMBDA 494
-#define LANGUAGE 495
-#define LARGE_P 496
-#define LAST_P 497
-#define LATERAL_P 498
-#define LEADING 499
-#define LEAKPROOF 500
-#define LEFT 501
-#define LEVEL 502
-#define LIKE 503
-#define LIMIT 504
-#define LISTEN 505
-#define LOAD 506
-#define LOCAL 507
-#define LOCATION 508
-#define LOCK_P 509
-#define LOCKED 510
-#define LOGGED 511
-#define MACRO 512
-#define MAP 513
-#define MAPPING 514
-#define MATCH 515
-#define MATCHED 516
-#define MATERIALIZED 517
-#define MAXVALUE 518
-#define MERGE 519
-#define METHOD 520
-#define MICROSECOND_P 521
-#define MICROSECONDS_P 522
-#define MILLENNIA_P 523
-#define MILLENNIUM_P 524
-#define MILLISECOND_P 525
-#define MILLISECONDS_P 526
-#define MINUTE_P 527
-#define MINUTES_P 528
-#define MINVALUE 529
-#define MODE 530
-#define MONTH_P 531
-#define MONTHS_P 532
-#define MOVE 533
-#define NAME_P 534
-#define NAMES 535
-#define NATIONAL 536
-#define NATURAL 537
-#define NCHAR 538
-#define NEW 539
-#define NEXT 540
-#define NO 541
-#define NODE 542
-#define NONE 543
-#define NOT 544
-#define NOTHING 545
-#define NOTIFY 546
-#define NOTNULL 547
-#define NOWAIT 548
-#define NULL_P 549
-#define NULLIF 550
-#define NULLS_P 551
-#define NUMERIC 552
-#define OBJECT_P 553
-#define OF 554
-#define OFF 555
-#define OFFSET 556
-#define OIDS 557
-#define OLD 558
-#define ON 559
-#define ONLY 560
-#define OPERATOR 561
-#define OPTION 562
-#define OPTIONS 563
-#define OR 564
-#define ORDER 565
-#define ORDINALITY 566
-#define OTHERS 567
-#define OUT_P 568
-#define OUTER_P 569
-#define OVER 570
-#define OVERLAPS 571
-#define OVERLAY 572
-#define OVERRIDING 573
-#define OWNED 574
-#define OWNER 575
-#define PARALLEL 576
-#define PARSER 577
-#define PARTIAL 578
-#define PARTITION 579
-#define PARTITIONED 580
-#define PASSING 581
-#define PASSWORD 582
-#define PATH 583
-#define PATHS 584
-#define PERCENT 585
-#define PERSISTENT 586
-#define PIVOT 587
-#define PIVOT_LONGER 588
-#define PIVOT_WIDER 589
-#define PLACING 590
-#define PLANS 591
-#define POLICY 592
-#define POSITION 593
-#define POSITIONAL 594
-#define PRAGMA_P 595
-#define PRECEDING 596
-#define PRECISION 597
-#define PREPARE 598
-#define PREPARED 599
-#define PRESERVE 600
-#define PRIMARY 601
-#define PRIOR 602
-#define PRIVILEGES 603
-#define PROCEDURAL 604
-#define PROCEDURE 605
-#define PROGRAM 606
-#define PROPERTIES 607
-#define PROPERTY 608
-#define PUBLICATION 609
-#define QUALIFY 610
-#define QUARTER_P 611
-#define QUARTERS_P 612
-#define QUOTE 613
-#define RANGE 614
-#define READ_P 615
-#define REAL 616
-#define REASSIGN 617
-#define RECHECK 618
-#define RECURSIVE 619
-#define REF 620
-#define REFERENCES 621
-#define REFERENCING 622
-#define REFRESH 623
-#define REINDEX 624
-#define RELATIONSHIP 625
-#define RELATIVE_P 626
-#define RELEASE 627
-#define RENAME 628
-#define REPEATABLE 629
-#define REPLACE 630
-#define REPLICA 631
-#define RESET 632
-#define RESPECT_P 633
-#define RESTART 634
-#define RESTRICT 635
-#define RETURNING 636
-#define RETURNS 637
-#define REVOKE 638
-#define RIGHT 639
-#define ROLE 640
-#define ROLLBACK 641
-#define ROLLUP 642
-#define ROW 643
-#define ROWS 644
-#define RULE 645
-#define SAMPLE 646
-#define SAVEPOINT 647
-#define SCHEMA 648
-#define SCHEMAS 649
-#define SCOPE 650
-#define SCROLL 651
-#define SEARCH 652
-#define SECOND_P 653
-#define SECONDS_P 654
-#define SECRET 655
-#define SECURITY 656
-#define SELECT 657
-#define SEMI 658
-#define SEQUENCE 659
-#define SEQUENCES 660
-#define SERIALIZABLE 661
-#define SERVER 662
-#define SESSION 663
-#define SET 664
-#define SETOF 665
-#define SETS 666
-#define SHARE 667
-#define SHORTEST 668
-#define SHOW 669
-#define SIMILAR 670
-#define SIMPLE 671
-#define SKIP 672
-#define SMALLINT 673
-#define SNAPSHOT 674
-#define SOME 675
-#define SORTED 676
-#define SOURCE 677
-#define SQL_P 678
-#define STABLE 679
-#define STANDALONE_P 680
-#define START 681
-#define STATEMENT 682
-#define STATISTICS 683
-#define STDIN 684
-#define STDOUT 685
-#define STORAGE 686
-#define STORED 687
-#define STRICT_P 688
-#define STRIP_P 689
-#define STRUCT 690
-#define SUBSCRIPTION 691
-#define SUBSTRING 692
-#define SUMMARIZE 693
-#define SYMMETRIC 694
-#define SYSID 695
-#define SYSTEM_P 696
-#define TABLE 697
-#define TABLES 698
-#define TABLESAMPLE 699
-#define TABLESPACE 700
-#define TARGET_P 701
-#define TEMP 702
-#define TEMPLATE 703
-#define TEMPORARY 704
-#define TEXT_P 705
-#define THEN 706
-#define TIES 707
-#define TIME 708
-#define TIMESTAMP 709
-#define TO 710
-#define TRAIL 711
-#define TRAILING 712
-#define TRANSACTION 713
-#define TRANSFORM 714
-#define TREAT 715
-#define TRIGGER 716
-#define TRIM 717
-#define TRUE_P 718
-#define TRUNCATE 719
-#define TRUSTED 720
-#define TRY_CAST 721
-#define TYPE_P 722
-#define TYPES_P 723
-#define UNBOUNDED 724
-#define UNCOMMITTED 725
-#define UNENCRYPTED 726
-#define UNION 727
-#define UNIQUE 728
-#define UNKNOWN 729
-#define UNLISTEN 730
-#define UNLOGGED 731
-#define UNPACK 732
-#define UNPIVOT 733
-#define UNTIL 734
-#define UPDATE 735
-#define USE_P 736
-#define USER 737
-#define USING 738
-#define VACUUM 739
-#define VALID 740
-#define VALIDATE 741
-#define VALIDATOR 742
-#define VALUE_P 743
-#define VALUES 744
-#define VARCHAR 745
-#define VARIABLE_P 746
-#define VARIADIC 747
-#define VARYING 748
-#define VERBOSE 749
-#define VERSION_P 750
-#define VERTEX 751
-#define VIEW 752
-#define VIEWS 753
-#define VIRTUAL 754
-#define VOLATILE 755
-#define WALK 756
-#define WEEK_P 757
-#define WEEKS_P 758
-#define WHEN 759
-#define WHERE 760
-#define WHITESPACE_P 761
-#define WINDOW 762
-#define WITH 763
-#define WITHIN 764
-#define WITHOUT 765
-#define WORK 766
-#define WRAPPER 767
-#define WRITE_P 768
-#define XML_P 769
-#define XMLATTRIBUTES 770
-#define XMLCONCAT 771
-#define XMLELEMENT 772
-#define XMLEXISTS 773
-#define XMLFOREST 774
-#define XMLNAMESPACES 775
-#define XMLPARSE 776
-#define XMLPI 777
-#define XMLROOT 778
-#define XMLSERIALIZE 779
-#define XMLTABLE 780
-#define YEAR_P 781
-#define YEARS_P 782
-#define YES_P 783
-#define ZONE 784
-#define NOT_LA 785
-#define NULLS_LA 786
-#define WITH_LA 787
-#define POSTFIXOP 788
-#define UMINUS 789
+#define CHEAPEST 332
+#define CHECK_P 333
+#define CHECKPOINT 334
+#define CLASS 335
+#define CLOSE 336
+#define CLUSTER 337
+#define COALESCE 338
+#define COLLATE 339
+#define COLLATION 340
+#define COLUMN 341
+#define COLUMNS 342
+#define COMMENT 343
+#define COMMENTS 344
+#define COMMIT 345
+#define COMMITTED 346
+#define COMPRESSION 347
+#define CONCURRENTLY 348
+#define CONFIGURATION 349
+#define CONFLICT 350
+#define CONNECTION 351
+#define CONSTRAINT 352
+#define CONSTRAINTS 353
+#define CONTENT_P 354
+#define CONTINUE_P 355
+#define CONVERSION_P 356
+#define COPY 357
+#define COST 358
+#define CREATE_P 359
+#define CROSS 360
+#define CSV 361
+#define CUBE 362
+#define CURRENT_P 363
+#define CURSOR 364
+#define CYCLE 365
+#define DATA_P 366
+#define DATABASE 367
+#define DAY_P 368
+#define DAYS_P 369
+#define DEALLOCATE 370
+#define DEC 371
+#define DECADE_P 372
+#define DECADES_P 373
+#define DECIMAL_P 374
+#define DECLARE 375
+#define DEFAULT 376
+#define DEFAULTS 377
+#define DEFERRABLE 378
+#define DEFERRED 379
+#define DEFINER 380
+#define DELETE_P 381
+#define DELIMITER 382
+#define DELIMITERS 383
+#define DEPENDS 384
+#define DESC_P 385
+#define DESCRIBE 386
+#define DESTINATION 387
+#define DETACH 388
+#define DICTIONARY 389
+#define DISABLE_P 390
+#define DISCARD 391
+#define DISTINCT 392
+#define DO 393
+#define DOCUMENT_P 394
+#define DOMAIN_P 395
+#define DOUBLE_P 396
+#define DROP 397
+#define EACH 398
+#define EDGE 399
+#define ELEMENT_ID 400
+#define ELSE 401
+#define ENABLE_P 402
+#define ENCODING 403
+#define ENCRYPTED 404
+#define END_P 405
+#define ENUM_P 406
+#define ERROR_P 407
+#define ESCAPE 408
+#define EVENT 409
+#define EXCEPT 410
+#define EXCLUDE 411
+#define EXCLUDING 412
+#define EXCLUSIVE 413
+#define EXECUTE 414
+#define EXISTS 415
+#define EXPLAIN 416
+#define EXPORT_P 417
+#define EXPORT_STATE 418
+#define EXTENSION 419
+#define EXTENSIONS 420
+#define EXTERNAL 421
+#define EXTRACT 422
+#define FALSE_P 423
+#define FAMILY 424
+#define FETCH 425
+#define FILTER 426
+#define FIRST_P 427
+#define FLOAT_P 428
+#define FOLLOWING 429
+#define FOR 430
+#define FORCE 431
+#define FOREIGN 432
+#define FORWARD 433
+#define FREEZE 434
+#define FROM 435
+#define FULL 436
+#define FUNCTION 437
+#define FUNCTIONS 438
+#define GENERATED 439
+#define GLOB 440
+#define GLOBAL 441
+#define GRANT 442
+#define GRANTED 443
+#define GRAPH 444
+#define GRAPH_TABLE 445
+#define GROUP_P 446
+#define GROUPING 447
+#define GROUPING_ID 448
+#define GROUPS 449
+#define HANDLER 450
+#define HAVING 451
+#define HEADER_P 452
+#define HOLD 453
+#define HOUR_P 454
+#define HOURS_P 455
+#define IDENTITY_P 456
+#define IF_P 457
+#define IGNORE_P 458
+#define ILIKE 459
+#define IMMEDIATE 460
+#define IMMUTABLE 461
+#define IMPLICIT_P 462
+#define IMPORT_P 463
+#define IN_P 464
+#define INCLUDE_P 465
+#define INCLUDING 466
+#define INCREMENT 467
+#define INDEX 468
+#define INDEXES 469
+#define INHERIT 470
+#define INHERITS 471
+#define INITIALLY 472
+#define INLINE_P 473
+#define INNER_P 474
+#define INOUT 475
+#define INPUT_P 476
+#define INSENSITIVE 477
+#define INSERT 478
+#define INSTALL 479
+#define INSTEAD 480
+#define INT_P 481
+#define INTEGER 482
+#define INTERSECT 483
+#define INTERVAL 484
+#define INTO 485
+#define INVOKER 486
+#define IS 487
+#define ISNULL 488
+#define ISOLATION 489
+#define JOIN 490
+#define JSON 491
+#define KEEP 492
+#define KEY 493
+#define LABEL 494
+#define LABELED 495
+#define LAMBDA 496
+#define LANGUAGE 497
+#define LARGE_P 498
+#define LAST_P 499
+#define LATERAL_P 500
+#define LEADING 501
+#define LEAKPROOF 502
+#define LEFT 503
+#define LEVEL 504
+#define LIKE 505
+#define LIMIT 506
+#define LISTEN 507
+#define LOAD 508
+#define LOCAL 509
+#define LOCATION 510
+#define LOCK_P 511
+#define LOCKED 512
+#define LOGGED 513
+#define MACRO 514
+#define MAP 515
+#define MAPPING 516
+#define MATCH 517
+#define MATCHED 518
+#define MATERIALIZED 519
+#define MAXVALUE 520
+#define MERGE 521
+#define METHOD 522
+#define MICROSECOND_P 523
+#define MICROSECONDS_P 524
+#define MILLENNIA_P 525
+#define MILLENNIUM_P 526
+#define MILLISECOND_P 527
+#define MILLISECONDS_P 528
+#define MINUTE_P 529
+#define MINUTES_P 530
+#define MINVALUE 531
+#define MODE 532
+#define MONTH_P 533
+#define MONTHS_P 534
+#define MOVE 535
+#define NAME_P 536
+#define NAMES 537
+#define NATIONAL 538
+#define NATURAL 539
+#define NCHAR 540
+#define NEW 541
+#define NEXT 542
+#define NO 543
+#define NODE 544
+#define NONE 545
+#define NOT 546
+#define NOTHING 547
+#define NOTIFY 548
+#define NOTNULL 549
+#define NOWAIT 550
+#define NULL_P 551
+#define NULLIF 552
+#define NULLS_P 553
+#define NUMERIC 554
+#define OBJECT_P 555
+#define OF 556
+#define OFF 557
+#define OFFSET 558
+#define OIDS 559
+#define OLD 560
+#define ON 561
+#define ONE 562
+#define ONLY 563
+#define OPERATOR 564
+#define OPTION 565
+#define OPTIONAL 566
+#define OPTIONS 567
+#define OR 568
+#define ORDER 569
+#define ORDINALITY 570
+#define OTHERS 571
+#define OUT_P 572
+#define OUTER_P 573
+#define OVER 574
+#define OVERLAPS 575
+#define OVERLAY 576
+#define OVERRIDING 577
+#define OWNED 578
+#define OWNER 579
+#define PARALLEL 580
+#define PARSER 581
+#define PARTIAL 582
+#define PARTITION 583
+#define PARTITIONED 584
+#define PASSING 585
+#define PASSWORD 586
+#define PATH 587
+#define PATHS 588
+#define PER 589
+#define PERCENT 590
+#define PERSISTENT 591
+#define PIVOT 592
+#define PIVOT_LONGER 593
+#define PIVOT_WIDER 594
+#define PLACING 595
+#define PLANS 596
+#define POLICY 597
+#define POSITION 598
+#define POSITIONAL 599
+#define PRAGMA_P 600
+#define PRECEDING 601
+#define PRECISION 602
+#define PREPARE 603
+#define PREPARED 604
+#define PRESERVE 605
+#define PRIMARY 606
+#define PRIOR 607
+#define PRIVILEGES 608
+#define PROCEDURAL 609
+#define PROCEDURE 610
+#define PROGRAM 611
+#define PROPERTIES 612
+#define PROPERTY 613
+#define PUBLICATION 614
+#define QUALIFY 615
+#define QUARTER_P 616
+#define QUARTERS_P 617
+#define QUOTE 618
+#define RANGE 619
+#define READ_P 620
+#define REAL 621
+#define REASSIGN 622
+#define RECHECK 623
+#define RECURSIVE 624
+#define REF 625
+#define REFERENCES 626
+#define REFERENCING 627
+#define REFRESH 628
+#define REINDEX 629
+#define RELATIONSHIP 630
+#define RELATIVE_P 631
+#define RELEASE 632
+#define RENAME 633
+#define REPEATABLE 634
+#define REPLACE 635
+#define REPLICA 636
+#define RESET 637
+#define RESPECT_P 638
+#define RESTART 639
+#define RESTRICT 640
+#define RETURNING 641
+#define RETURNS 642
+#define REVOKE 643
+#define RIGHT 644
+#define ROLE 645
+#define ROLLBACK 646
+#define ROLLUP 647
+#define ROW 648
+#define ROWS 649
+#define RULE 650
+#define SAMPLE 651
+#define SAVEPOINT 652
+#define SCHEMA 653
+#define SCHEMAS 654
+#define SCOPE 655
+#define SCROLL 656
+#define SEARCH 657
+#define SECOND_P 658
+#define SECONDS_P 659
+#define SECRET 660
+#define SECURITY 661
+#define SELECT 662
+#define SEMI 663
+#define SEQUENCE 664
+#define SEQUENCES 665
+#define SERIALIZABLE 666
+#define SERVER 667
+#define SESSION 668
+#define SET 669
+#define SETOF 670
+#define SETS 671
+#define SHARE 672
+#define SHORTEST 673
+#define SHOW 674
+#define SIMILAR 675
+#define SIMPLE 676
+#define SKIP 677
+#define SMALLINT 678
+#define SNAPSHOT 679
+#define SOME 680
+#define SORTED 681
+#define SOURCE 682
+#define SQL_P 683
+#define STABLE 684
+#define STANDALONE_P 685
+#define START 686
+#define STATEMENT 687
+#define STATISTICS 688
+#define STDIN 689
+#define STDOUT 690
+#define STEP 691
+#define STORAGE 692
+#define STORED 693
+#define STRICT_P 694
+#define STRIP_P 695
+#define STRUCT 696
+#define SUBSCRIPTION 697
+#define SUBSTRING 698
+#define SUMMARIZE 699
+#define SYMMETRIC 700
+#define SYSID 701
+#define SYSTEM_P 702
+#define TABLE 703
+#define TABLES 704
+#define TABLESAMPLE 705
+#define TABLESPACE 706
+#define TARGET_P 707
+#define TEMP 708
+#define TEMPLATE 709
+#define TEMPORARY 710
+#define TEXT_P 711
+#define THEN 712
+#define TIES 713
+#define TIME 714
+#define TIMESTAMP 715
+#define TO 716
+#define TRAIL 717
+#define TRAILING 718
+#define TRANSACTION 719
+#define TRANSFORM 720
+#define TREAT 721
+#define TRIGGER 722
+#define TRIM 723
+#define TRUE_P 724
+#define TRUNCATE 725
+#define TRUSTED 726
+#define TRY_CAST 727
+#define TYPE_P 728
+#define TYPES_P 729
+#define UNBOUNDED 730
+#define UNCOMMITTED 731
+#define UNENCRYPTED 732
+#define UNION 733
+#define UNIQUE 734
+#define UNKNOWN 735
+#define UNLISTEN 736
+#define UNLOGGED 737
+#define UNPACK 738
+#define UNPIVOT 739
+#define UNTIL 740
+#define UPDATE 741
+#define USE_P 742
+#define USER 743
+#define USING 744
+#define VACUUM 745
+#define VALID 746
+#define VALIDATE 747
+#define VALIDATOR 748
+#define VALUE_P 749
+#define VALUES 750
+#define VARCHAR 751
+#define VARIABLE_P 752
+#define VARIADIC 753
+#define VARYING 754
+#define VERBOSE 755
+#define VERSION_P 756
+#define VERTEX 757
+#define VIEW 758
+#define VIEWS 759
+#define VIRTUAL 760
+#define VOLATILE 761
+#define WALK 762
+#define WEEK_P 763
+#define WEEKS_P 764
+#define WHEN 765
+#define WHERE 766
+#define WHITESPACE_P 767
+#define WINDOW 768
+#define WITH 769
+#define WITHIN 770
+#define WITHOUT 771
+#define WORK 772
+#define WRAPPER 773
+#define WRITE_P 774
+#define XML_P 775
+#define XMLATTRIBUTES 776
+#define XMLCONCAT 777
+#define XMLELEMENT 778
+#define XMLEXISTS 779
+#define XMLFOREST 780
+#define XMLNAMESPACES 781
+#define XMLPARSE 782
+#define XMLPI 783
+#define XMLROOT 784
+#define XMLSERIALIZE 785
+#define XMLTABLE 786
+#define YEAR_P 787
+#define YEARS_P 788
+#define YES_P 789
+#define ZONE 790
+#define NOT_LA 791
+#define NULLS_LA 792
+#define WITH_LA 793
+#define POSTFIXOP 794
+#define UMINUS 795
 
 
 
@@ -1165,7 +1177,7 @@ typedef union YYSTYPE
 	PGMergeAction mergeaction;
 }
 /* Line 1529 of yacc.c.  */
-#line 1169 "third_party/libpg_query/grammar/grammar_out.hpp"
+#line 1181 "third_party/libpg_query/grammar/grammar_out.hpp"
 	YYSTYPE;
 # define yystype YYSTYPE /* obsolescent; will be withdrawn */
 # define YYSTYPE_IS_DECLARED 1

@@ -42,6 +42,10 @@ struct TableIndex {
 	bool IsValid() const {
 		return index != DConstants::INVALID_INDEX;
 	}
+	bool IsTransactionLocal() const {
+		D_ASSERT(IsValid());
+		return index >= 9223372036854775808ULL;
+	}
 };
 
 } // namespace duckdb

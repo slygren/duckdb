@@ -107,11 +107,25 @@ unique_ptr<ParsedExpression> MatchExpression::Copy() const {
 		copy->path_patterns.push_back(path->Copy());
 	}
 
+	for (auto &optional_group : optional_match_patterns) {
+		vector<unique_ptr<PathPattern>> optional_group_copy;
+		for (auto &path : optional_group) {
+			optional_group_copy.push_back(path->Copy());
+		}
+		copy->optional_match_patterns.push_back(std::move(optional_group_copy));
+	}
+
 	for (auto &column : column_list) {
 		copy->column_list.push_back(column->Copy());
 	}
 
 	copy->where_clause = where_clause ? where_clause->Copy() : nullptr;
+	copy->one_row_per = one_row_per;
+	copy->one_row_per_vars = one_row_per_vars;
+	copy->union_all_flags = union_all_flags;
+	for (auto &union_match : union_matches) {
+		copy->union_matches.push_back(unique_ptr_cast<ParsedExpression, MatchExpression>(union_match->Copy()));
+	}
 
 	return std::move(copy);
 }

@@ -315,9 +315,73 @@ ColumnsOptional:
     ;
 
 
+OptionalMatchClause:
+		OPTIONAL MATCH PathPatternList		{ $$ = (PGNode*) $3; }
+		;
+
+OptionalMatchList:
+		OptionalMatchClause OptionalMatchList
+			{ $$ = (PGNode*) lcons($1, (PGList*)$2); }
+	|
+		/* EMPTY */
+			{ $$ = NULL; }
+		;
+
+OneRowPerOptional:
+		/* EMPTY */
+			{ $$ = NULL; }
+	|
+		ONE ROW PER VERTEX '(' PGQ_IDENT ')'
+			{ $$ = (PGNode*) lcons(makeInteger(1), list_make1(makeString(pstrdup($6)))); }
+	|
+		ONE ROW PER EDGE '(' PGQ_IDENT ')'
+			{ $$ = (PGNode*) lcons(makeInteger(2), list_make1(makeString(pstrdup($6)))); }
+	|
+		ONE ROW PER STEP '(' PGQ_IDENT ',' PGQ_IDENT ',' PGQ_IDENT ')'
+			{ $$ = (PGNode*) lcons(makeInteger(3), list_make3(makeString(pstrdup($6)), makeString(pstrdup($8)), makeString(pstrdup($10)))); }
+	;
+
+UnionAllOptional:
+		ALL     { $$ = 1; }
+	|
+		/* EMPTY */  { $$ = 0; }
+	;
+
+UnionMatchItem:
+		UNION UnionAllOptional MATCH PathPatternList KeepOptional OptionalMatchList OneRowPerOptional GraphTableWhereOptional
+			{
+				PGMatchClause *mc = makeNode(PGMatchClause);
+				mc->paths = $4;
+				if ($5) {
+					PGPathPattern *keep = (PGPathPattern*) $5;
+					PGListCell *list = list_head(mc->paths);
+					while(list) {
+						PGPathPattern *p = (PGPathPattern*) lfirst(list);
+						PGList *backup = p->path;
+						*p = *keep;
+						p->path = backup;
+						list = lnext(list);
+					}
+				}
+				mc->optional_paths = (PGList*) $6;
+				mc->one_row_per_node = (PGList*) $7;
+				mc->where_clause = $8;
+				mc->union_all = ($2 == 1);
+				$$ = (PGNode*) mc;
+			}
+	;
+
+UnionMatchList:
+		UnionMatchItem UnionMatchList
+			{ $$ = (PGNode*) lcons($1, (PGList*)$2); }
+	|
+		/* EMPTY */
+			{ $$ = NULL; }
+	;
+
 GraphTableStmt:
-		'(' PGQ_IDENT MATCH PathPatternList KeepOptional GraphTableWhereOptional
-		ColumnsOptional ')' GraphTableNameOptional
+		'(' PGQ_IDENT MATCH PathPatternList KeepOptional OptionalMatchList OneRowPerOptional GraphTableWhereOptional
+		UnionMatchList ColumnsOptional ')' GraphTableNameOptional
 			{
 				PGMatchClause *n = makeNode(PGMatchClause);
 				n->pg_name = $2;
@@ -334,9 +398,12 @@ GraphTableStmt:
 						list = lnext(list);
 					}
 				}
-				n->where_clause = $6;
-				n->columns = $7;
-				n->graph_table = $9;
+				n->optional_paths = (PGList*) $6;
+				n->one_row_per_node = (PGList*) $7;
+				n->where_clause = $8;
+				n->union_clauses = (PGList*) $9;
+				n->columns = $10;
+				n->graph_table = $12;
 				$$ = (PGNode *) n;
 			}
 		;
@@ -391,6 +458,7 @@ PathPrefix:
 				n->all = false;
 				n->group = false;
 				n->shortest = true;
+				n->cheapest = false;
 				n->mode = (PGPathMode) $3;
 				n->topk = 1;
 				$$ = (PGNode*) n;
@@ -403,6 +471,7 @@ PathPrefix:
 				n->all = false;
 				n->group = $4;
 				n->shortest = true;
+				n->cheapest = false;
 				n->mode = (PGPathMode) $3;
 				n->topk = $2;
 				$$ = (PGNode*) n;
@@ -415,6 +484,33 @@ PathPrefix:
 				n->all = true;
 				n->group = false;
 				n->shortest = true;
+				n->cheapest = false;
+				n->mode = (PGPathMode) $3;
+				n->topk = 0;
+				$$ = (PGNode*) n;
+			}
+	|
+		ANY CHEAPEST PathModeOptional
+			{
+				PGPathPattern *n = makeNode(PGPathPattern);
+				n->path = NULL;
+				n->all = false;
+				n->group = false;
+				n->shortest = true;
+				n->cheapest = true;
+				n->mode = (PGPathMode) $3;
+				n->topk = 1;
+				$$ = (PGNode*) n;
+			}
+	|
+		ALL CHEAPEST PathModeOptional
+			{
+				PGPathPattern *n = makeNode(PGPathPattern);
+				n->path = NULL;
+				n->all = true;
+				n->group = false;
+				n->shortest = true;
+				n->cheapest = true;
 				n->mode = (PGPathMode) $3;
 				n->topk = 0;
 				$$ = (PGNode*) n;
@@ -732,7 +828,7 @@ LabelExpression:
 		;
 
 LabelExpressionOptional:
-		IsOrColon LabelExpression 	{ $$ = $2; }
+		IsOrColon ComposedLabelExpression 	{ $$ = $2; }
 	|
 		/* EMPTY */					{ $$ = NULL; }
         ;
@@ -1137,6 +1233,21 @@ pgq_expr:		c_expr									{ $$ = $1; }
 					b->location = @2;
 					$$ = (PGNode *)b;
 				}
+			/* IS LABELED / IS NOT LABELED (PGQL 2.1 label predicate) */
+			| pgq_expr IS LABELED ColLabel					%prec IS
+				{
+					$$ = (PGNode *) makeFuncCall(
+						SystemFuncName("is_labeled"),
+						list_make2($1, makeStringConst($4, @4)),
+						@2);
+				}
+			| pgq_expr IS NOT LABELED ColLabel				%prec IS
+				{
+					$$ = (PGNode *) makeFuncCall(
+						SystemFuncName("not_labeled"),
+						list_make2($1, makeStringConst($5, @5)),
+						@2);
+				}
 			| pgq_expr IS UNKNOWN							%prec IS
 				{
 					PGBooleanTest *b = makeNode(PGBooleanTest);
@@ -1242,5 +1353,29 @@ pgq_expr:		c_expr									{ $$ = $1; }
 						/* generate scalar NOT IN expression */
 						$$ = (PGNode *) makeSimpleAExpr(PG_AEXPR_IN, "<>", $1, $4, @2);
 					}
+				}
+			/* EXISTS { path_pattern } — graph pattern predicate (curly braces avoid
+			   ambiguity with SQL EXISTS (SELECT ...)) */
+			| EXISTS '{' PathPatternList GraphTableWhereOptional '}'
+				{
+					/* Wrap the path info in a PGMatchClause; pg_name is empty and will
+					   be filled from the outer GRAPH_TABLE during bind. */
+					PGMatchClause *mc = makeNode(PGMatchClause);
+					mc->paths = (PGList *) $3;
+					mc->where_clause = $4;
+					mc->pg_name = pstrdup("");
+					mc->graph_table = NULL;
+					mc->columns = NIL;
+					mc->optional_paths = NIL;
+					mc->one_row_per_node = NIL;
+					/* Embed as subselect of a PGSubLink so TransformSubquery sees it */
+					PGSubLink *sl = makeNode(PGSubLink);
+					sl->subLinkType = PG_EXISTS_SUBLINK;
+					sl->subselect = (PGNode *) mc;
+					sl->testexpr = NULL;
+					sl->operName = NIL;
+					sl->subLinkId = 0;
+					sl->location = @1;
+					$$ = (PGNode *) sl;
 				}
 		;

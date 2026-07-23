@@ -65,13 +65,14 @@ unique_ptr<PathPattern> PathPattern::Copy() {
 		result->path_elements.push_back(path_element->Copy());
 	}
 
-	if (result->where_clause) {
+	if (where_clause) {
 		result->where_clause = where_clause->Copy();
 	}
 
 	result->all = all;
 	result->shortest = shortest;
 	result->group = group;
+	result->cheapest = cheapest;
 	result->topk = topk;
 
 	return result;

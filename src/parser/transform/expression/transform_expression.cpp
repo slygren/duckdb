@@ -42,8 +42,15 @@ unique_ptr<ParsedExpression> Transformer::TransformExpression(duckdb_libpgquery:
 		return TransformTypeCast(PGCast<duckdb_libpgquery::PGTypeCast>(node));
 	case duckdb_libpgquery::T_PGCaseExpr:
 		return TransformCase(PGCast<duckdb_libpgquery::PGCaseExpr>(node));
-	case duckdb_libpgquery::T_PGSubLink:
-		return TransformSubquery(PGCast<duckdb_libpgquery::PGSubLink>(node));
+	case duckdb_libpgquery::T_PGSubLink: {
+		auto &sl = PGCast<duckdb_libpgquery::PGSubLink>(node);
+		// PGQ EXISTS (path_pattern): subselect is a PGMatchClause, not a PGSelectStmt
+		if (sl.subLinkType == duckdb_libpgquery::PG_EXISTS_SUBLINK && sl.subselect &&
+		    sl.subselect->type == duckdb_libpgquery::T_PGMatchClause) {
+			return TransformPGQExists(PGCast<duckdb_libpgquery::PGMatchClause>(*sl.subselect));
+		}
+		return TransformSubquery(sl);
+	}
 	case duckdb_libpgquery::T_PGCoalesceExpr:
 		return TransformCoalesce(PGCast<duckdb_libpgquery::PGAExpr>(node));
 	case duckdb_libpgquery::T_PGNullTest:

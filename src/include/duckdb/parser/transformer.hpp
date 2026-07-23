@@ -336,6 +336,8 @@ private:
 
 	//! Transform a match clause (SQL/PGQ)
 	unique_ptr<TableRef> TransformMatch(duckdb_libpgquery::PGMatchClause &root);
+	//! Transform a PGQ EXISTS predicate into a FunctionExpression("pgq_exists", ...)
+	unique_ptr<ParsedExpression> TransformPGQExists(duckdb_libpgquery::PGMatchClause &root);
 	//! Transform a SQL/PGQ duckdb_libpgquery::T_PGCreatePropertyGraphStmt node into a CreatePropertyGraphStatement
 	unique_ptr<CreateStatement> TransformCreatePropertyGraph(duckdb_libpgquery::PGCreatePropertyGraphStmt &node);
 
@@ -347,12 +349,12 @@ private:
 	                                                           case_insensitive_set_t &global_label_set,
 	                                                           case_insensitive_map_t<string> &table_alias_map);
 	//! Transform a path pattern (SQL/PGQ)
-	unique_ptr<PathPattern> TransformPath(duckdb_libpgquery::PGPathPattern *root);
+	unique_ptr<PathPattern> TransformPath(duckdb_libpgquery::PGPathPattern *root, idx_t &anon_counter);
 	//! Transform a path element (SQL/PGQ)
-	static unique_ptr<PathElement> TransformPathElement(duckdb_libpgquery::PGPathElement *element);
+	static unique_ptr<PathElement> TransformPathElement(duckdb_libpgquery::PGPathElement *element, idx_t &anon_counter);
 	//! Transform a subpath (SQL/PGQ)
 	unique_ptr<SubPath> TransformSubPathElement(duckdb_libpgquery::PGSubPath *element,
-	                                            unique_ptr<PathPattern> &path_pattern);
+	                                            unique_ptr<PathPattern> &path_pattern, idx_t &anon_counter);
 
 	//! Transform a Postgres duckdb_libpgquery::T_PGDropPropertyGraphStmt node into a Drop[Table,Schema]Statement
 	unique_ptr<SQLStatement> TransformDropPropertyGraph(duckdb_libpgquery::PGDropPropertyGraphStmt &node);
